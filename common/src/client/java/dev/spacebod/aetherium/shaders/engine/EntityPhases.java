@@ -6,6 +6,7 @@ import dev.spacebod.aetherium.shaders.shaderpack.materialmap.WorldRenderingSetti
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Vanilla splits a frame's entity draws into a solid phase and translucent phases (translucent models: player skins,
@@ -17,6 +18,8 @@ import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 public final class EntityPhases {
 	/** The translucent entity phases were drawn this frame with the solid entities (vanilla's translucent pass skips them). */
 	private static boolean drawnEarly;
+
+	private static FeatureRenderDispatcher.@Nullable PreparedFrame level;
 
 	private EntityPhases() {
 	}
@@ -30,10 +33,17 @@ public final class EntityPhases {
 				&& !Minecraft.getInstance().gameRenderer.useImprovedTransparency();
 	}
 
+	/** The frame whose solid phase the level is drawing, or null: other callers' solid phases stay as they are. */
+	public static void levelSolid(FeatureRenderDispatcher.@Nullable PreparedFrame frame) {
+		level = frame;
+		if (frame != null) {
+			drawnEarly = false;
+		}
+	}
+
 	/** After vanilla's solid feature phase in the opaque world pass: the translucent entity phases. */
 	public static void afterSolid(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass) {
-		drawnEarly = false;
-		if (!drawWithEntities()) {
+		if (frame != level || !drawWithEntities()) {
 			return;
 		}
 		drawTranslucentEntities(frame, pass);

@@ -5,6 +5,14 @@ and versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Fixed
+
+- Sodium 0.9.3 and newer work: loading a world crashed the game
+  ([#27](https://github.com/SpaceBod/aetherium/issues/27), [#31](https://github.com/SpaceBod/aetherium/issues/31)).
+  Sodium 0.9.2 keeps working.
+- With a shader pack on, the game no longer crashes with "Can't use a closed render pass" next to a mod that restarts
+  the world's render pass between terrain and entities ([#29](https://github.com/SpaceBod/aetherium/issues/29)).
+
 ## [0.1.3] - 2026-11-10
 
 A patch release: the block-breaking crack shows with Photon 1.4.

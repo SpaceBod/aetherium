@@ -97,12 +97,16 @@ abstract class LevelRendererMixin {
 		}
 	}
 
-	/** The translucent entity phases go with the solid entities, before the deferred passes ({@link EntityPhases}). */
+	/** The level's solid features: the translucent entity phases go with them ({@link EntityPhases}). */
 	@WrapOperation(method = "executeSolid", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
 	private void aetherium$entitiesTogether(FeatureRenderDispatcher.PreparedFrame features, RenderPass renderPass, Operation<Void> original) {
-		original.call(features, renderPass);
-		EntityPhases.afterSolid(features, renderPass);
+		EntityPhases.levelSolid(features);
+		try {
+			original.call(features, renderPass);
+		} finally {
+			EntityPhases.levelSolid(null);
+		}
 	}
 
 	/** Vanilla's translucent features, without the entity phases already drawn with the solid entities. */
