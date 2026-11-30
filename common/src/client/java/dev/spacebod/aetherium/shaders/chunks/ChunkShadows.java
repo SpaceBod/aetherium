@@ -89,7 +89,7 @@ public final class ChunkShadows {
 		Viewport viewport = new Viewport(new CasterFrustum(cameraX, cameraY, cameraZ, culling, radius), new Vector3d(cameraX, cameraY, cameraZ));
 		var tree = ((SectionManagerAccessor) sections).aetherium$renderable();
 		tree.prepareForTraversal();
-		tree.traverse(this::visit, viewport, (float) radius);
+		ChunkRendererApi.traverse(tree, this::visit, viewport, (float) radius);
 		int casting = 0;
 		for (ChunkRenderList list : active) {
 			casting += list.getSectionsWithGeometryCount();
@@ -128,7 +128,7 @@ public final class ChunkShadows {
 		ChunkRenderer chunks = sections.getChunkRenderer();
 		matrices = new ChunkRenderMatrices(((GameRendererStorage) Minecraft.getInstance().gameRenderer).sodium$getProjectionMatrix(),
 				CapturedRenderingState.INSTANCE.getGbufferModelView());
-		access.aetherium$uniforms().update(matrices, access.aetherium$fog());
+		ChunkRendererApi.update(access.aetherium$uniforms(), matrices, access.aetherium$fog(), camera);
 		boolean[] shouldDraw = ((ChunkRendererAccessor) chunks).aetherium$shouldDraw();
 		System.arraycopy(shouldDraw, 0, savedShouldDraw, 0, shouldDraw.length);
 		drawing = true;

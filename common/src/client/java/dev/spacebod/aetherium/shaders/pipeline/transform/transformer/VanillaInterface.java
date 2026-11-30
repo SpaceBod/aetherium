@@ -39,8 +39,9 @@ public final class VanillaInterface {
 		TERRAIN_MULTIDRAW,
 		/**
 		 * Terrain from the chunk renderer's regions: the model-view is {@code aeth_TerrainModelView} (the frame's view, or the
-		 * shadow map's in the shadow pass) and the model offset the region's camera-relative origin (push constant) plus the
-		 * section's place in its region (the vertex's last data byte, see {@code ChunkMeshFormat}).
+		 * shadow map's in the shadow pass) and the model offset the region's origin (push constant) relative to the camera
+		 * ({@code aeth_RegionCamera}: what the constant leaves out) plus the section's place in its region (the vertex's last
+		 * data byte, see {@code ChunkMeshFormat}).
 		 */
 		TERRAIN_REGION;
 
@@ -141,7 +142,8 @@ public final class VanillaInterface {
 				// The region's draw constants, as the chunk renderer pushes them for every region. The vertex inputs are declared
 				// by the lowering (VulkanLowering.chunkVertex), ahead of everything that reads them.
 				nodes.add("layout(push_constant) uniform aeth_RegionConstants { vec3 aeth_RegionOffset; int aeth_RegionTime; uint aeth_RegionId; };");
-				offset = "aeth_RegionOffset + vec3((uvec3(a_LightAndData.w) >> uvec3(5u, 0u, 2u)) & uvec3(7u, 3u, 7u)) * 16.0";
+				nodes.add("uniform vec3 aeth_RegionCamera;");
+				offset = "aeth_RegionOffset - aeth_RegionCamera + vec3((uvec3(a_LightAndData.w) >> uvec3(5u, 0u, 2u)) & uvec3(7u, 3u, 7u)) * 16.0";
 			}
 			nodes.add("struct aeth_TransformsT { mat4 ModelViewMat; mat4 TextureMat; vec4 ColorModulator; vec3 ModelOffset; };");
 			nodes.add("aeth_TransformsT aeth_transforms = aeth_TransformsT(aeth_TerrainModelView, mat4(1.0), vec4(1.0), " + offset + ");");
