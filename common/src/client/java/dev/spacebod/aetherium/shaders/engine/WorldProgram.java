@@ -21,6 +21,7 @@ import dev.spacebod.aetherium.client.gpu.GeometryStages;
 import dev.spacebod.aetherium.client.gpu.PackRenderPipeline;
 import dev.spacebod.aetherium.shaders.AetheriumShaders;
 import dev.spacebod.aetherium.shaders.chunks.ChunkMeshFormat;
+import dev.spacebod.aetherium.shaders.chunks.ChunkRendererApi;
 import dev.spacebod.aetherium.shaders.compat.lod.LodUniforms;
 import dev.spacebod.aetherium.shaders.gl.blending.AlphaTest;
 import dev.spacebod.aetherium.shaders.gl.uniform.UniformUpdateFrequency;
@@ -377,6 +378,7 @@ public final class WorldProgram implements AutoCloseable {
 		boolean shadowView = built.key().isShadow();
 		uniforms.uniformMatrix(UniformUpdateFrequency.PER_FRAME, "aeth_TerrainModelView",
 				() -> shadowView ? ShaderPackEngine.get().shadowModelView() : CapturedRenderingState.INSTANCE.getGbufferModelView());
+		uniforms.uniform3f(UniformUpdateFrequency.PER_FRAME, "aeth_RegionCamera", ChunkRendererApi::cameraOffset);
 		if (built.key().isLod()) {
 			LodUniforms.add(uniforms, built.key().isShadow());
 		}

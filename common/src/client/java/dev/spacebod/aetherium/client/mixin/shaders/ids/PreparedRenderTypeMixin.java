@@ -34,13 +34,19 @@ abstract class PreparedRenderTypeMixin {
 	@Final
 	private GpuBufferSlice dynamicTransforms;
 
-	@Inject(method = "draw", at = @At("HEAD"))
+	@Inject(method = "draw", at = @At("HEAD"), cancellable = true)
 	private void aetherium$beginDraw(StagedVertexBuffer.ExecuteInfo info, RenderPass renderPass, RenderPipeline renderPipeline, CallbackInfo ci) {
 		ShaderPackEngine engine = ShaderPackEngine.get();
 		if (!engine.running()) {
 			return;
 		}
 		engine.setFeatureDraw(true, name.startsWith(DrawIds.PREFIX) ? Character.digit(name.charAt(DrawIds.PREFIX.length()), 16) : 0);
+		if (engine.skipsShadowOnlyDraw()) {
+			// Nothing of it reaches the screen: not drawn at all (the RETURN below does not run after a cancel).
+			engine.setFeatureDraw(false, 0);
+			ci.cancel();
+			return;
+		}
 		for (PreparedRenderType.Texture texture : textures) {
 			if (texture.name().equals("Sampler0")) {
 				DrawState.setAlbedo(texture.textureView());

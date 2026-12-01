@@ -142,6 +142,8 @@ public class VanillaTransformer {
 			"aeth_ProjMatInverse");
 		// 26.3: derived in the shader from the bound matrices (the model-view matrix changes per draw for entities).
 		String modelView = VanillaInterface.modelView(parameters);
+		// The offset is in gl_Vertex, not in the matrix.
+		boolean region = parameters.source == VanillaInterface.TransformSource.TERRAIN_REGION;
 		CommonTransformer.injectDerivedMatrices(t, tree, root, modelView, !parameters.source.dynamic());
 
 		if (parameters.type.glShaderType == ShaderType.VERTEX) {
@@ -296,6 +298,9 @@ public class VanillaTransformer {
 				tree.prependMainFunctionBody(t, "aeth_cloudsMain();");
 				root.replaceReferenceExpressions(t, "gl_Vertex", "vec4(aeth_cloudPos, 1.0)");
 				root.replaceReferenceExpressions(t, "gl_Normal", "aeth_cloudNormal");
+			} else if (region) {
+				// Camera-relative, as packs expect of the chunk renderer's terrain: some read it without the model-view matrix.
+				root.replaceReferenceExpressions(t, "gl_Vertex", "vec4(aeth_Position + aeth_transforms.ModelOffset, 1.0)");
 			} else {
 				root.replaceReferenceExpressions(t, "gl_Vertex", "vec4(aeth_Position, 1.0)");
 			}
@@ -319,7 +324,7 @@ public class VanillaTransformer {
 		tree.parseAndInjectNodes(t, ASTInjectionPoint.BEFORE_FUNCTIONS,
 			"mat4 _aeth_internal_offset(mat4 m, vec3 offset) {" +
 				"return mat4(m[0], m[1], m[2], m * vec4(offset, 1.0)); }");
-		transform.append("_aeth_internal_offset(aeth_transforms.ModelViewMat, aeth_transforms.ModelOffset))");
+		transform.append(region ? "aeth_transforms.ModelViewMat)" : "_aeth_internal_offset(aeth_transforms.ModelViewMat, aeth_transforms.ModelOffset))");
 		root.replaceReferenceExpressions(t, "gl_ModelViewMatrix", transform.toString());
 
 		root.rename("gl_ProjectionMatrix", "aeth_ProjMatGL");

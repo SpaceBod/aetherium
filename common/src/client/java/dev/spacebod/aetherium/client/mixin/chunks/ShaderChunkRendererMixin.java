@@ -1,5 +1,6 @@
 package dev.spacebod.aetherium.client.mixin.chunks;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 import dev.spacebod.aetherium.shaders.chunks.ChunkPipelines;
@@ -19,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * The chunk renderer's terrain pipelines join the ones pack programs replace ({@link ChunkPipelines}). Its pipeline
  * cache outlives a renderer and is keyed by pass alone, so a pipeline cached for the other chunk mesh format (a pack
- * switched on or off since) is built again.
+ * switched on or off since) is built again. {@code compileProgram} is matched by name and its arguments by type: versions
+ * differ in what follows the two used here.
  */
 @Mixin(value = ShaderChunkRenderer.class, remap = false)
 abstract class ShaderChunkRendererMixin {
@@ -34,7 +36,8 @@ abstract class ShaderChunkRendererMixin {
 	}
 
 	@Inject(method = "compileProgram", at = @At("RETURN"))
-	private void aetherium$created(TerrainRenderPass pass, @Nullable OitStage stage, CallbackInfoReturnable<RenderPipeline> cir) {
+	private void aetherium$created(CallbackInfoReturnable<RenderPipeline> cir, @Local(argsOnly = true) TerrainRenderPass pass,
+			@Local(argsOnly = true) @Nullable OitStage stage) {
 		if (stage == null && cir.getReturnValue() != null) {
 			ChunkPipelines.created(pass, cir.getReturnValue());
 		}
