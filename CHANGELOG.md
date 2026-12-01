@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-01
+
+Translations into 12 languages, Sodium 0.9.3 and newer, and fixes for playing next to Polydium (OneClient).
+
 ### Added
 
 - Translations: Simplified Chinese, Traditional Chinese, Japanese, Korean, Russian, Ukrainian, German, French,
@@ -177,7 +181,8 @@ API.
   **Shader Packs...**.
 - A prompt to switch the game to Vulkan when it starts on OpenGL.
 
-[Unreleased]: https://github.com/SpaceBod/aetherium/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/SpaceBod/aetherium/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/SpaceBod/aetherium/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/SpaceBod/aetherium/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/SpaceBod/aetherium/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/SpaceBod/aetherium/compare/v0.1.0...v0.1.1
