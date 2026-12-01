@@ -25,6 +25,8 @@ and versions follow [Semantic Versioning](https://semver.org).
   Sodium 0.9.2 keeps working.
 - With a shader pack on, the game no longer crashes with "Can't use a closed render pass" next to a mod that restarts
   the world's render pass between terrain and entities ([#29](https://github.com/SpaceBod/aetherium/issues/29)).
+- With a shader pack on next to Polydium (OneClient), first person no longer shows the inside of the player's head while
+  another player or a player head is in view ([#29](https://github.com/SpaceBod/aetherium/issues/29)).
 - Unlit caves and rooms are dark with packs that trace light through the blocks around the camera (IterationRP): full
   blocks were missing from the pack's voxels, so light from lava and lamps elsewhere came through the walls
   ([#30](https://github.com/SpaceBod/aetherium/issues/30)).

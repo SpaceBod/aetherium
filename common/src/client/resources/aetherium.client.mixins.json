@@ -84,6 +84,7 @@
 		"shaders.EntityRenderDispatcherMixin",
 		"shaders.FrontendCommandEncoderMixin",
 		"shaders.FrontendRenderPassMixin",
+		"shaders.PipelineSwapMixin",
 		"shaders.GameRendererMixin",
 		"shaders.ItemMixin",
 		"shaders.LevelRendererMixin",

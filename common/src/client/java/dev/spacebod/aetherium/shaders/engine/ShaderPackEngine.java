@@ -1403,6 +1403,11 @@ public final class ShaderPackEngine implements ShadowFrame.Passes {
 		blockEntityDraw = drawing && (flags & DrawIds.BLOCK_ENTITY) != 0;
 	}
 
+	/** Whether the current feature draw is an entity extracted for the shadow map alone (ShadowCasters), in a gbuffer pass. */
+	public boolean skipsShadowOnlyDraw() {
+		return gbufferPassOpen && state == State.ACTIVE && (featureFlags & DrawIds.SHADOW_ONLY) != 0;
+	}
+
 	/** Whether the shadow pass leaves this feature draw out ({@code shadowEntities}, {@code shadowBlockEntities}, {@code shadowPlayer}). */
 	private boolean shadowSkips() {
 		ShadowPass s = shadow;
